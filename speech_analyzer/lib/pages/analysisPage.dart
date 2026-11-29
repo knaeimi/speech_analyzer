@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:record/record.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'seeSpeechPage.dart';
 
 /**

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'analysisPage.dart';
-import 'speech.dart';
-import 'controllers/analysis_controller.dart';
+import 'speech_page.dart';
+import '../controllers/analysis_controller.dart';
 
 /**
  * Text Input page class
@@ -48,7 +48,7 @@ class _TextInputPageState extends State<TextInputPage> {
                 onPressed: () {
                   Navigator.pop(
                     context,
-                    MaterialPageRoute(builder: (context) => Speech()) 
+                    MaterialPageRoute(builder: (context) => SpeechPage()) 
                   );
                 },
                 child: Text(

@@ -1,24 +1,24 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:speech_analyzer/textInputPage.dart';
+import 'package:speech_analyzer/pages/textInputPage.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'analysisPage.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'package:provider/provider.dart';
 
 
 // Class Created for the initialization of speech library
-class Speech extends StatefulWidget {
-  const Speech({super.key});
+class SpeechPage extends StatefulWidget {
+  const SpeechPage({super.key});
 
   @override
-  State<Speech> createState() => _SpeechState();
+  State<SpeechPage> createState() => _SpeechPageState();
 }
 
 // Class where speech library is initialized
-class _SpeechState extends State<Speech> {
+class _SpeechPageState extends State<SpeechPage> {
   bool isAvailable = false;
   var micPermission;
   var stat;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:speech_analyzer/speech.dart';
+import 'package:speech_analyzer/pages/speech_page.dart';
 
 import 'controllers/analysis_controller.dart';
 
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(0, 195, 157, 246)
           , surface: Color.fromARGB(230, 0, 11, 69)),
         ),
-        home: Speech(),
+        home: SpeechPage(),
       ),
     );
   }

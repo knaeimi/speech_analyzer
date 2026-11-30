@@ -1,7 +1,5 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:record/record.dart';
 import 'controllers/analysis_controller.dart';
 import 'seeSpeechPage.dart';
 import 'scrollPage.dart';
@@ -133,6 +131,14 @@ class _AnalysisPageState extends State<AnalysisPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
+                  onPressed: () {
+                    context.read<AnalysisController>().reset();
+                    context.read<AnalysisController>().topTen();
+                  },
+                  child: Text("Reset List"),
+                ),
+                SizedBox(width: 20),
+                ElevatedButton(
                   onPressed: () =>
                       context.read<AnalysisController>().removeReplace(),
                   child: Text("Remove Selected"),
@@ -168,6 +174,8 @@ class _AnalysisPageState extends State<AnalysisPage> {
                 SizedBox(width: 20),
                 ElevatedButton(
                   onPressed: () {
+                    context.read<AnalysisController>().fullLength();
+                    context.read<AnalysisController>().removeSelected();
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (context) => ScrollPage()),

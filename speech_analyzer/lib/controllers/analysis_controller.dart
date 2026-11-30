@@ -21,6 +21,35 @@ class AnalysisController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void fullLength(){
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.value.compareTo(e2.value))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+  }
+
+  void topTen(){
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.value.compareTo(e2.value))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries
+        .take(10)
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+  }
+
+  void reset(){
+    _state = _state.copyWith(
+      selectedWords: {},
+      highlightedWords: {}
+    );
+    notifyListeners();
+  }
+
   void setWordSelected(String word, bool selected){
     if (!_state.displayedWords.any((entry) => entry.word == word) || _state.selectedWords.contains(word) == selected) {
       return;
@@ -69,18 +98,26 @@ class AnalysisController extends ChangeNotifier {
     if (_state.displayedWords.isEmpty){
       return;
     }
-
-    final displayed = [..._state.displayedWords];
-    print(displayed);
-    for(final wordFrequency in _state.displayedWords){ 
-      if (_state.selectedWords.contains(wordFrequency.word)){
-        print(wordFrequency);
-        displayed.remove(wordFrequency);
-        print(displayed);
-      }
-        
+    if (_state.wordCounts.isEmpty){
+      return;
     }
-    _state = _state.copyWith(displayedWords: displayed);
+
+    final displayed = [..._state.wordCounts.entries.toList()
+      ..sort((e2,e1)=>e1.value.compareTo(e2.value))];
+    var selected = [];
+    for(final entry in displayed){ 
+      if (_state.selectedWords.contains(entry.key)){
+        selected.add(entry);
+      }
+    }
+    for (final entry in selected){
+      displayed.remove(entry);
+    }
+
+    final wow = displayed
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList();
+    _state = _state.copyWith(displayedWords: wow);
     notifyListeners();
   }
 
@@ -150,18 +187,8 @@ class AnalysisController extends ChangeNotifier {
       }
     }
 
-    var newText = Text.rich( 
-      style: TextStyle(
-        color: Colors.white,
-      ),
-      TextSpan(
-        children: children
-      )
-    );
     _state = _state.copyWith(showcaseText: children);
     notifyListeners();
-    //print(newText);
-    //print(newText == _state.showcaseText);
     print(_state.showcaseText);
   }
 
@@ -186,6 +213,33 @@ class AnalysisController extends ChangeNotifier {
     }
 
     final wow = displayed.take(10)
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList();
+    _state = _state.copyWith(displayedWords: wow);
+    notifyListeners();
+  }
+
+  void removeShortWordsLong(){
+    if (_state.displayedWords.isEmpty){
+      return;
+    }
+    if (_state.wordCounts.isEmpty){
+      return;
+    }
+
+    final displayed = [..._state.wordCounts.entries.toList()
+      ..sort((e2,e1)=>e1.value.compareTo(e2.value))];
+    var selected = [];
+    for(final entry in displayed){ 
+      if (entry.key.length<4){
+        selected.add(entry);
+      }
+    }
+    for (final entry in selected){
+      displayed.remove(entry);
+    }
+
+    final wow = displayed
         .map((entry) => WordFrequency(word: entry.key, count: entry.value))
         .toList();
     _state = _state.copyWith(displayedWords: wow);

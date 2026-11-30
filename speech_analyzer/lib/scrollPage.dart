@@ -12,6 +12,7 @@ class ScrollPage extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AnalysisController>().state;
+    List colors = [Colors.transparent, Colors.green,Colors.blue,Colors.red,Colors.yellow,Colors.purple];
 
     return Scaffold(
       body: Center( 
@@ -68,6 +69,15 @@ class ScrollPage extends StatelessWidget{
                 columns: const <DataColumn>[
                   DataColumn(
                     label: Text(
+                      'Highlight',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  DataColumn(
+                    label: Text(
                       'Select',
                       style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                     ),
@@ -85,23 +95,32 @@ class ScrollPage extends StatelessWidget{
                     ),
                     headingRowAlignment: MainAxisAlignment.center
                   ),
-                
                 ],
                 rows: [
-                  for(final entry in [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.value.compareTo(e2.value))])
+                  for(final entry in state.displayedWords)
                     DataRow(
-                      key: ValueKey(entry.key),
+                      key: ValueKey(entry.word),
                       cells: [
                         DataCell(
                           Checkbox(
-                            value: state.selectedWords.contains(entry.key),
+                            value: state.highlightedWords.containsKey(entry.word),
+                            activeColor: colors[state.highlightedWords[entry.word] ?? 0], //index into colors at the index stored in the highlightedWords map, else index in at 0 which is transparent
+                            checkColor: colors[state.highlightedWords[entry.word] ?? 0], //same color as activeColor so the box is one color
                             onChanged: (value) => context
-                                .read<AnalysisController>()
-                                .setWordSelected(entry.key, value ?? false),
+                              .read<AnalysisController>()
+                              .setWordHighlighted(entry.word, colors.length), //pass length of colors to use for indexing logic in analysis
                           ),
                         ),
-                        DataCell(Text(entry.key)),
-                        DataCell(Text(entry.value.toString())),
+                        DataCell(
+                          Checkbox(
+                            value: state.selectedWords.contains(entry.word),
+                            onChanged: (value) => context
+                                .read<AnalysisController>()
+                                .setWordSelected(entry.word, value ?? false),
+                          ),
+                        ),
+                        DataCell(Text(entry.word)),
+                        DataCell(Text(entry.count.toString())),
                       ],
                     ),
                 ],
@@ -112,13 +131,21 @@ class ScrollPage extends StatelessWidget{
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ElevatedButton(
+                onPressed: () {
+                  context.read<AnalysisController>().reset();
+                  context.read<AnalysisController>().fullLength();
+                },
+                child: Text("Reset List"),
+              ),
+              SizedBox(width: 20),
+              ElevatedButton(
                 onPressed: () =>
-                  context.read<AnalysisController>().removeReplace(),
+                  context.read<AnalysisController>().removeSelected(),
                 child: Text("Remove Selected"),
               ),
               SizedBox(width: 20),
               ElevatedButton(
-                onPressed: () => context.read<AnalysisController>().removeShortWords(), 
+                onPressed: () => context.read<AnalysisController>().removeShortWordsLong(), 
                 child: Text("Remove Short Words")
               ),
               SizedBox(width: 20),
@@ -143,7 +170,22 @@ class ScrollPage extends StatelessWidget{
               ),
               SizedBox(width: 20),
               ElevatedButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () {
+                    context.read<AnalysisController>().highlights();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => SeeSpeechPage()),
+                    );
+                },
+                child: Text("Show Highlighted Text"),
+              ),
+              SizedBox(width: 20),
+              ElevatedButton(
+                onPressed: () {
+                  context.read<AnalysisController>().topTen();
+                  context.read<AnalysisController>().removeReplace();
+                  Navigator.pop(context);
+                },
                 child: Text("Back"),
               ),
             ],

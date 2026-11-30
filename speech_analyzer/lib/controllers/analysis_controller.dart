@@ -32,6 +32,27 @@ class AnalysisController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void setWordHighlighted(String word, int numColors){
+    if (!_state.displayedWords.any((entry) => entry.word == word)){
+      return;
+    }
+  
+    final highlightedWords = {...state.highlightedWords};
+    final colorIndex = highlightedWords[word] ?? 0; // get the next colors index, if null set to 0 which is the index of transluscent
+    final nextColorIndex = colorIndex + 1;
+
+    if (nextColorIndex < numColors) {
+      highlightedWords[word] = nextColorIndex; 
+    } 
+    
+    else { 
+      highlightedWords.remove(word); // on last click (when out of range of colors) remove word from map which sets it back to translucent
+    } //so this is the case where value is false in analysisPage
+
+    _state = _state.copyWith(highlightedWords: highlightedWords);
+    notifyListeners();
+  }
+
   void clearWordCounts(){
     if (_state.wordCounts.isEmpty){
       return;

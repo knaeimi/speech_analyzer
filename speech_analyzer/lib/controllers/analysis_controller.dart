@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:speech_analyzer/models/word_frequency.dart';
 import '../models/analysis_state.dart';
 import '../services/text_analayzer.dart';
+import 'package:flutter/material.dart';
+import 'package:highlight_text/highlight_text.dart';
 
 /// Responsible for publishing analysis data without constructing or owning UI objects
 class AnalysisController extends ChangeNotifier {
@@ -11,6 +13,8 @@ class AnalysisController extends ChangeNotifier {
   AnalysisState _state = AnalysisState();
 
   AnalysisState get state => _state;
+
+  List colors = [Colors.transparent, Colors.green,Colors.blue,Colors.red,Colors.yellow,Colors.purple]; //highlight colors
 
   void analyze(String text){
     _state = _analayzer.analyze(text);
@@ -90,12 +94,9 @@ class AnalysisController extends ChangeNotifier {
 
     final displayed = [..._state.wordCounts.entries.toList()
       ..sort((e2,e1)=>e1.value.compareTo(e2.value))];
-    //print(_state.selectedWords);
-    //print(displayed);
     var selected = [];
     for(final entry in displayed){ 
       if (_state.selectedWords.contains(entry.key)){
-        //displayed.remove(entry);
         selected.add(entry);
       }
     }
@@ -108,6 +109,60 @@ class AnalysisController extends ChangeNotifier {
         .toList();
     _state = _state.copyWith(displayedWords: wow);
     notifyListeners();
+  }
+
+  void highlights(){
+    if (_state.highlightedWords.isEmpty){
+      return;
+    }
+    if (_state.sourceText.isEmpty){
+      return;
+    }
+
+    print('highlight');
+    final highlighted = [..._state.highlightedWords.keys];
+    final words = _state.sourceText.split(' ');
+    List<TextSpan> children = [];
+    for(final word in words){    
+      if (highlighted.contains(word)){
+        int colorIndex = _state.highlightedWords[word]!;
+        children.add(TextSpan(
+          text: "$word ",
+          style: TextStyle(
+              backgroundColor: colors[colorIndex],
+              color: Colors.white,
+              decoration: TextDecoration.none,
+              fontSize: 14
+            )
+          )
+        );
+      }
+      else{
+        children.add(TextSpan(
+          text: "$word ",
+          style: TextStyle(
+              color: Colors.white,
+              decoration: TextDecoration.none,
+              fontSize: 14
+            )
+          )
+        );
+      }
+    }
+
+    var newText = Text.rich( 
+      style: TextStyle(
+        color: Colors.white,
+      ),
+      TextSpan(
+        children: children
+      )
+    );
+    _state = _state.copyWith(showcaseText: children);
+    notifyListeners();
+    //print(newText);
+    //print(newText == _state.showcaseText);
+    print(_state.showcaseText);
   }
 
   void removeShortWords(){

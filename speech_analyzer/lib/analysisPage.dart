@@ -177,6 +177,17 @@ class _AnalysisPageState extends State<AnalysisPage> {
                 ),
                 SizedBox(width: 20),
                 ElevatedButton(
+                  onPressed: () {
+                      context.read<AnalysisController>().highlights();
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => SeeSpeechPage()),
+                      );
+                  },
+                  child: Text("Show Highlighted Text"),
+                ),
+                SizedBox(width: 20),
+                ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   child: Text("Back"),
                 ),

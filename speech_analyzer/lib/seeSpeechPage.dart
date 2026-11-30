@@ -61,13 +61,23 @@ class SeeSpeechPage extends StatelessWidget{
               padding: EdgeInsetsGeometry.fromLTRB(10,10,10,10),
               decoration: BoxDecoration(border: Border.all(color: Colors.white)),
               child: SingleChildScrollView(
-                child: Text(
+                child: Text.rich( 
+                  style: TextStyle(
+                    color: Colors.white,
+                  ),
+                  TextSpan(
+                    children: state.showcaseText 
+                  )
+                )
+                /**
+                 * Text(
                   state.sourceText,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(color: Colors.white),
                   softWrap: true,
                   maxLines: 20,
-                )
+                ) 
+                */ 
               ),
             ),
             SizedBox(height: 20),

@@ -137,6 +137,13 @@ class _AnalysisPageState extends State<AnalysisPage> {
                   },
                   child: Text("Reset List"),
                 ),
+                SizedBox( width: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<AnalysisController>().fullAlphabatize();
+                  },
+                  child: Text("Alphabatize List"),
+                ),
                 SizedBox(width: 20),
                 ElevatedButton(
                   onPressed: () =>

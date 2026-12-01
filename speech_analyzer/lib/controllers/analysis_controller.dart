@@ -3,7 +3,6 @@ import 'package:speech_analyzer/models/word_frequency.dart';
 import '../models/analysis_state.dart';
 import '../services/text_analayzer.dart';
 import 'package:flutter/material.dart';
-import 'package:highlight_text/highlight_text.dart';
 
 /// Responsible for publishing analysis data without constructing or owning UI objects
 class AnalysisController extends ChangeNotifier {
@@ -36,6 +35,26 @@ class AnalysisController extends ChangeNotifier {
     _state = _state.copyWith(
       displayedWords: sortedEntries
         .take(10)
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+  }
+
+  void fullAlphabatize(){
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e1,e2)=>e1.key.compareTo(e2.key))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+  }
+
+  void alphabatize(){
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e1,e2)=>e1.key.compareTo(e2.key))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries.take(10)
         .map((entry) => WordFrequency(word: entry.key, count: entry.value))
         .toList()
     );
@@ -156,13 +175,17 @@ class AnalysisController extends ChangeNotifier {
       return;
     }
 
-    print('highlight');
     final highlighted = [..._state.highlightedWords.keys];
     final words = _state.sourceText.split(' ');
     List<TextSpan> children = [];
-    for(final word in words){    
-      if (highlighted.contains(word)){
-        int colorIndex = _state.highlightedWords[word]!;
+    for(final word in words){
+      String clean = word.toLowerCase()
+        .replaceAll(RegExp(r"[,.;@#?!&$'-/()]"), '')
+        .replaceAll("\n", " ")
+        .replaceAll("\t"," ")
+        .replaceAll("  ", " ");   
+      if (highlighted.contains(clean)){
+        int colorIndex = _state.highlightedWords[clean]!;
         children.add(TextSpan(
           text: "$word ",
           style: TextStyle(
@@ -189,7 +212,6 @@ class AnalysisController extends ChangeNotifier {
 
     _state = _state.copyWith(showcaseText: children);
     notifyListeners();
-    print(_state.showcaseText);
   }
 
   void removeShortWords(){

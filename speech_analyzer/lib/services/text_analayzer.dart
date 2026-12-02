@@ -29,7 +29,6 @@ class TextAnalayzer {
       sourceText: text,
       wordCounts: entryCountsMap,
       displayedWords: sortedEntries
-        .take(10)
         .map((entry) => WordFrequency(word: entry.key, count: entry.value))
         .toList(),
     );

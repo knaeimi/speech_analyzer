@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'controllers/analysis_controller.dart';
-import 'analysisPage.dart';
 
 class SeeSpeechPage extends StatelessWidget{
   const SeeSpeechPage({super.key});
@@ -24,37 +23,6 @@ class SeeSpeechPage extends StatelessWidget{
               )
             ),
             SizedBox(height: 30),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pop(
-                      context,
-                      MaterialPageRoute(builder: (context) => AnalysisPage())
-                    );
-                  },
-                  label: Text(
-                    'Analysis',
-                    style: TextStyle(
-                      fontSize: 18 
-                    )
-                  ),
-                ),
-                SizedBox(width: 20),
-                ElevatedButton(
-                  onPressed: () {
-                  },
-                  child: Text(
-                    'See Speech',
-                    style: TextStyle(
-                      fontSize: 18 
-                    )
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 20),
             Container(
               width: 500,
               height: 200,

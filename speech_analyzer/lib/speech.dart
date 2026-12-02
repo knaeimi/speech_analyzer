@@ -47,6 +47,8 @@ class _SpeechState extends State<Speech> {
   // TODO: change such that we no longer use the delay. 
   // Have something on UI that shows when speechToText starts listening
   void _startListening() async {
+    //TODO: Figure out how to disable button presses until callback returns so we don't try to start multiple sessions at once
+    
     await _speechToText.listen(
       onResult: _onSpeechResult, 
       listenOptions: 
@@ -186,10 +188,11 @@ class _SpeechState extends State<Speech> {
             ),
             SizedBox(height:30),
             FloatingActionButton(
-              onPressed:
+              onPressed: //TODO: Add guards inside _startListening and __stopListening
               _speechToText.isNotListening ? _startListening : _stopListening,
               tooltip: 'Listen',
               child: Icon(_speechToText.isNotListening ? Icons.mic_off : Icons.mic),
+            
             ),
             SizedBox(height: 30),
             Container(

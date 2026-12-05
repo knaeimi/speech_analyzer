@@ -32,25 +32,48 @@ class AnalysisPage extends StatelessWidget{
                     },
                     child: Text("Reset List"),
                   ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<AnalysisController>().alphabatize();
-                    },
-                    child: Text("Alphabatize List"),
-                  ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () =>
-                      context.read<AnalysisController>().removeSelected(),
-                    child: Text("Remove Selected"),
-                  ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () => context.read<AnalysisController>().removeShortWords(), 
-                    child: Text("Remove Short Words")
-                  ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 10),
+                  if (context.read<AnalysisController>().getSortMethod()!=0) 
+                    Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<AnalysisController>().sortByCount();
+                        },
+                        child: Text('Sort By Word Count'),
+                      ),
+                    ),
+                  if (context.read<AnalysisController>().getSortMethod()!=1) 
+                    Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<AnalysisController>().alphabatize();
+                        },
+                        child: Text("Alphabatize List"),
+                      ),
+                    ),
+                  if (context.read<AnalysisController>().getSortMethod()!=2)
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<AnalysisController>().sortByLengthBig();
+                        },
+                        child: Text("Sort by Word Length (big to small)"),
+                      ),
+                    ),
+                  if (context.read<AnalysisController>().getSortMethod()!=3)
+                    Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<AnalysisController>().sortByLengthSnall();
+                        },
+                        child: Text("Sort by Word Length (small to big)"),
+                      ),
+                    ),
+                  SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () {
                       final average = context
@@ -69,6 +92,17 @@ class AnalysisPage extends StatelessWidget{
                       );
                     },
                     child: Text("Length Analysis"),
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () => context.read<AnalysisController>().removeShortWords(), 
+                    child: Text("Remove Short Words")
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () =>
+                      context.read<AnalysisController>().removeSelected(),
+                    child: Text("Remove Selected"),
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(

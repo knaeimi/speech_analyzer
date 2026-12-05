@@ -15,6 +15,13 @@ class AnalysisController extends ChangeNotifier {
 
   bool reSelected = false;
   bool reShortWords = false;
+  int sortMethod = 0;
+  List sortMethods = [
+    'Word count', 
+    'Alphabatize', 
+    'Word Length (big to small)', 
+    'Word Length (small to big)'
+  ]; //I am not planning on using this variable, but it explains which sort method is which
 
   List colors = [Colors.transparent, Colors.green,Colors.blue,Colors.red,Colors.yellow,Colors.purple]; //highlight colors
 
@@ -23,7 +30,12 @@ class AnalysisController extends ChangeNotifier {
     notifyListeners();
   }
 
+  int getSortMethod(){
+    return sortMethod;
+  }
+
   void sortByCount(){
+    sortMethod = 0;
     var sortedEntries = [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.value.compareTo(e2.value))];
     _state = _state.copyWith(
       displayedWords: sortedEntries
@@ -31,9 +43,13 @@ class AnalysisController extends ChangeNotifier {
         .toList()
     );
     notifyListeners();
+    if (reSelected){
+      removeSelected();
+    }
   }
 
   void alphabatize(){
+    sortMethod = 1;
     var sortedEntries = [...state.wordCounts.entries.toList()..sort((e1,e2)=>e1.key.compareTo(e2.key))];
     _state = _state.copyWith(
       displayedWords: sortedEntries
@@ -41,9 +57,41 @@ class AnalysisController extends ChangeNotifier {
         .toList()
     );
     notifyListeners();
+    if (reSelected){
+      removeSelected();
+    }
+  }
+
+  void sortByLengthBig(){
+    sortMethod = 2;
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.key.length.compareTo(e2.key.length))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+    if (reSelected){
+      removeSelected();
+    }
+  }
+
+  void sortByLengthSnall(){
+    sortMethod = 3;
+    var sortedEntries = [...state.wordCounts.entries.toList()..sort((e1,e2)=>e1.key.length.compareTo(e2.key.length))];
+    _state = _state.copyWith(
+      displayedWords: sortedEntries
+        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
+        .toList()
+    );
+    notifyListeners();
+    if (reSelected){
+      removeSelected();
+    }
   }
 
   void resetSelected(){
+    sortMethod = 0;
     reSelected = false;
     reShortWords = false;
     _state = _state.copyWith(
@@ -153,14 +201,13 @@ class AnalysisController extends ChangeNotifier {
       return;
     }
 
-    final displayed = [..._state.wordCounts.entries.toList()
-      ..sort((e2,e1)=>e1.value.compareTo(e2.value))];
+    final displayed = [..._state.displayedWords];
     var selected = [];
     for(final entry in displayed){ 
-      if (_state.selectedWords.contains(entry.key)){
+      if (_state.selectedWords.contains(entry.word)){
         selected.add(entry);
       }
-      else if (reShortWords & (entry.key.length<4)){
+      else if (reShortWords & (entry.word.length<4)){
         selected.add(entry);
       }
     }
@@ -168,10 +215,7 @@ class AnalysisController extends ChangeNotifier {
       displayed.remove(entry);
     }
 
-    final updated = displayed
-        .map((entry) => WordFrequency(word: entry.key, count: entry.value))
-        .toList();
-    _state = _state.copyWith(displayedWords: updated);
+    _state = _state.copyWith(displayedWords: displayed);
     notifyListeners();
   }
 

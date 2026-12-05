@@ -79,6 +79,7 @@ class _TextInputPageState extends State<TextInputPage> {
               ElevatedButton(
                 onPressed: () {
                   context.read<AnalysisController>().analyze(_textController.text);
+                  context.read<AnalysisController>().resetSelected();
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => AnalysisPage())

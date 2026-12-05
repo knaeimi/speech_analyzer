@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:speech_analyzer/textInputPage.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'analysisPage.dart';
+import 'homePage.dart';
 import 'controllers/analysis_controller.dart';
 import 'package:provider/provider.dart';
 
@@ -124,40 +124,18 @@ class _SpeechState extends State<Speech> {
             ),
             SizedBox(height: 30),
             Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                  },
-                  child: Text(
-                    'Speech',
-                    style: TextStyle(
-                      fontSize: 18 
-                    )
-                  ),
-                ),
-                SizedBox(width: 20),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    // textMap.clear();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => TextInputPage())
-                    );
-                  },
-                  label: Text(
-                    'Text',
-                    style: TextStyle(
-                      fontSize: 18 
-                    )
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 30),
-            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()) 
+                  );
+                }, 
+                child: Text('Home')
+              ),
+              SizedBox(width: 20),
                 ElevatedButton(
                   onPressed: () {
                     setState((){ // if we don't use setState here it doesn't clear until you start speaking again

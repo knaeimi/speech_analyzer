@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'analysisPage.dart';
-import 'speech.dart';
+import 'homePage.dart';
 import 'controllers/analysis_controller.dart';
 
 /**
@@ -41,38 +41,6 @@ class _TextInputPageState extends State<TextInputPage> {
             )
           ),
           SizedBox(height: 30),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(
-                    context,
-                    MaterialPageRoute(builder: (context) => Speech()) 
-                  );
-                },
-                child: Text(
-                  'Speech',
-                  style: TextStyle(
-                    fontSize: 18 
-                  )
-                ),
-              ),
-              SizedBox(width: 20),
-              ElevatedButton.icon(
-                onPressed: () {
-                  context.read<AnalysisController>().clearWordCounts();
-                },
-                label: Text(
-                  'Text',
-                  style: TextStyle(
-                    fontSize: 18 
-                  )
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 30),
           SizedBox(
             height:200,
             width:500,
@@ -91,6 +59,16 @@ class _TextInputPageState extends State<TextInputPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage()) 
+                  );
+                }, 
+                child: Text('Home')
+              ),
+              SizedBox(width: 20),
               ElevatedButton(
                 onPressed: () {
                   _textController.clear();

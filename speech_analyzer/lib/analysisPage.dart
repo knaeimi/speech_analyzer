@@ -27,15 +27,15 @@ class AnalysisPage extends StatelessWidget{
                 children:[
                   ElevatedButton(
                     onPressed: () {
-                      context.read<AnalysisController>().reset();
-                      context.read<AnalysisController>().fullLength();
+                      context.read<AnalysisController>().resetSelected();
+                      context.read<AnalysisController>().sortByCount();
                     },
                     child: Text("Reset List"),
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<AnalysisController>().fullAlphabatize();
+                      context.read<AnalysisController>().alphabatize();
                     },
                     child: Text("Alphabatize List"),
                   ),
@@ -47,7 +47,7 @@ class AnalysisPage extends StatelessWidget{
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(
-                    onPressed: () => context.read<AnalysisController>().removeShortWordsLong(), 
+                    onPressed: () => context.read<AnalysisController>().removeShortWords(), 
                     child: Text("Remove Short Words")
                   ),
                   SizedBox(height: 20),
@@ -84,8 +84,6 @@ class AnalysisPage extends StatelessWidget{
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<AnalysisController>().topTen();
-                      context.read<AnalysisController>().removeReplace();
                       Navigator.pop(context);
                     },
                     child: Text("Back"),

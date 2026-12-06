@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'analysisPage.dart';
 import 'homePage.dart';
 import 'controllers/analysis_controller.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /**
  * Text Input page class
@@ -27,23 +28,29 @@ class _TextInputPageState extends State<TextInputPage> {
 
   @override
   Widget build(BuildContext context) {
+     ScreenUtil.init(
+      context,
+      designSize: const Size(1512, 982),
+      minTextAdapt: true,
+    );
+
     return Center(
       child: Scaffold(
         body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          SizedBox(height: 40),
+          SizedBox(height: 40.h),
           Text(
             "Speech Analyzer",
             style: TextStyle(
-              fontSize: 30,
+              fontSize: 30.sp,
               color: Colors.white
             )
           ),
-          SizedBox(height: 30),
+          SizedBox(height: 30.h),
           SizedBox(
-            height:200,
-            width:500,
+            height:200.h,
+            width:500.w,
             child: TextField(
               style: TextStyle(color: Colors.white),
               maxLines: 10,
@@ -55,7 +62,7 @@ class _TextInputPageState extends State<TextInputPage> {
               ),
             ),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 10.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -68,14 +75,14 @@ class _TextInputPageState extends State<TextInputPage> {
                 }, 
                 child: Text('Home')
               ),
-              SizedBox(width: 20),
+              SizedBox(width: 20.w),
               ElevatedButton(
                 onPressed: () {
                   _textController.clear();
                 }, 
                 child: Text("Clear")
               ),
-              SizedBox(width: 20),
+              SizedBox(width: 20.w),
               ElevatedButton(
                 onPressed: () {
                   context.read<AnalysisController>().analyze(_textController.text);

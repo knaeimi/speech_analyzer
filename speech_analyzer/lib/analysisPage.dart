@@ -2,21 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'controllers/analysis_controller.dart';
 import 'seeSpeechPage.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /**
  * Analysis page class
  */
 class AnalysisPage extends StatelessWidget{
   const AnalysisPage({super.key});
-
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AnalysisController>().state;
     List colors = [Colors.transparent, Colors.green,Colors.blue,Colors.red,Colors.yellow,Colors.purple];
 
+    ScreenUtil.init(
+      context,
+      designSize: const Size(1512, 982),
+      minTextAdapt: true,
+    );
+
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20.r),
         child: Stack( 
           children: [
             Align(
@@ -32,10 +38,10 @@ class AnalysisPage extends StatelessWidget{
                     },
                     child: Text("Reset List"),
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   if (context.read<AnalysisController>().getSortMethod()!=0) 
                     Padding(
-                      padding: const EdgeInsets.all(10),
+                      padding: EdgeInsets.all(10.r),
                       child: ElevatedButton(
                         onPressed: () {
                           context.read<AnalysisController>().sortByCount();
@@ -45,7 +51,7 @@ class AnalysisPage extends StatelessWidget{
                     ),
                   if (context.read<AnalysisController>().getSortMethod()!=1) 
                     Padding(
-                      padding: const EdgeInsets.all(10),
+                      padding: EdgeInsets.all(10.r),
                       child: ElevatedButton(
                         onPressed: () {
                           context.read<AnalysisController>().alphabatize();
@@ -55,7 +61,7 @@ class AnalysisPage extends StatelessWidget{
                     ),
                   if (context.read<AnalysisController>().getSortMethod()!=2)
                     Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: EdgeInsets.all(8.r),
                       child: ElevatedButton(
                         onPressed: () {
                           context.read<AnalysisController>().sortByLengthBig();
@@ -65,7 +71,7 @@ class AnalysisPage extends StatelessWidget{
                     ),
                   if (context.read<AnalysisController>().getSortMethod()!=3)
                     Padding(
-                      padding: const EdgeInsets.all(10),
+                      padding: EdgeInsets.all(10.r),
                       child: ElevatedButton(
                         onPressed: () {
                           context.read<AnalysisController>().sortByLengthSnall();
@@ -73,7 +79,7 @@ class AnalysisPage extends StatelessWidget{
                         child: Text("Sort by Word Length (small to big)"),
                       ),
                     ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   ElevatedButton(
                     onPressed: () {
                       final average = context
@@ -93,18 +99,18 @@ class AnalysisPage extends StatelessWidget{
                     },
                     child: Text("Length Analysis"),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   ElevatedButton(
                     onPressed: () => context.read<AnalysisController>().removeShortWords(), 
                     child: Text("Remove Short Words")
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   ElevatedButton(
                     onPressed: () =>
                       context.read<AnalysisController>().removeSelected(),
                     child: Text("Remove Selected"),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   ElevatedButton(
                     onPressed: () {
                         context.read<AnalysisController>().highlights();
@@ -115,7 +121,7 @@ class AnalysisPage extends StatelessWidget{
                     },
                     child: Text("Show Highlighted Text"),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 20.h),
                   ElevatedButton(
                     onPressed: () {
                       Navigator.pop(context);
@@ -134,18 +140,18 @@ class AnalysisPage extends StatelessWidget{
                   Text(
                     "Analysis",
                     style: TextStyle(
-                      fontSize: 30,
+                      fontSize: 30.sp,
                       color: Colors.white
                     )
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 10.h),
                   SizedBox(
-                    height: 550,
+                    height: 550.h,
                     child: SingleChildScrollView(
                       scrollDirection: Axis.vertical,
                       child: DataTable(
                         dataTextStyle: TextStyle(color: Colors.white),
-                        columnSpacing: 50,
+                        columnSpacing: 50.w,
                         columns: const <DataColumn>[
                           DataColumn(
                             label: Text(

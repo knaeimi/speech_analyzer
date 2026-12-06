@@ -7,7 +7,7 @@ import 'analysisPage.dart';
 import 'homePage.dart';
 import 'controllers/analysis_controller.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Class Created for the initialization of speech library
 class Speech extends StatefulWidget {
@@ -109,20 +109,27 @@ class _SpeechState extends State<Speech> {
   // Speech Input page UI
   @override
   Widget build(BuildContext context) {
+
+    ScreenUtil.init(
+      context,
+      designSize: const Size(1512, 982),
+      minTextAdapt: true,
+    );
+
     return Center(
       child: Scaffold(
         body: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 40),
+            SizedBox(height: 40.h),
             Text(
               "Speech Analyzer",
               style: TextStyle(
-                fontSize: 30,
+                fontSize: 30.sp,
                 color: Colors.white
               )
             ),
-            SizedBox(height: 30),
+            SizedBox(height: 30.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -135,7 +142,7 @@ class _SpeechState extends State<Speech> {
                 }, 
                 child: Text('Home')
               ),
-              SizedBox(width: 20),
+              SizedBox(width: 20.w),
                 ElevatedButton(
                   onPressed: () {
                     setState((){ // if we don't use setState here it doesn't clear until you start speaking again
@@ -146,7 +153,7 @@ class _SpeechState extends State<Speech> {
                   child: Text("Clear")
                   
                 ),
-                SizedBox(width: 20),
+                SizedBox(width: 20.w),
                 ElevatedButton(
                   onPressed: () {
                     _currentWords = _currentWords.toLowerCase();
@@ -161,10 +168,10 @@ class _SpeechState extends State<Speech> {
                   },
                   child: Text("Submit"),
                 ),
-                SizedBox(width:20),
+                SizedBox(width:20.w),
               ],
             ),
-            SizedBox(height:30),
+            SizedBox(height:30.h),
             FloatingActionButton(
               onPressed: //TODO: Add guards inside _startListening and __stopListening
               _speechToText.isNotListening ? _startListening : _stopListening,
@@ -172,11 +179,11 @@ class _SpeechState extends State<Speech> {
               child: Icon(_speechToText.isNotListening ? Icons.mic_off : Icons.mic),
             
             ),
-            SizedBox(height: 30),
+            SizedBox(height: 30.h),
             Container(
-              width: 500,
-              height: 200,
-              padding: EdgeInsetsGeometry.fromLTRB(10,10,10,10),
+              width: 500.w,
+              height: 200.h,
+              padding: EdgeInsetsGeometry.fromLTRB(10.w,10.h,10.w,10.h),
               decoration: BoxDecoration(border: Border.all(color: Colors.white)),
               child: SingleChildScrollView(
                 child: Text(

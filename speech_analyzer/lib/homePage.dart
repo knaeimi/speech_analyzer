@@ -22,11 +22,11 @@ class HomePage extends StatelessWidget{
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: 40.h),
+              SizedBox(height: 60.h),
               Text(
                 "Speech Analyzer",
                 style: TextStyle(
-                  fontSize: 40.sp,
+                  fontSize: 50.sp,
                   color: Colors.white
                 )
               ),

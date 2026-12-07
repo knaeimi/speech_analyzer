@@ -39,21 +39,21 @@ class _TextInputPageState extends State<TextInputPage> {
         body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          SizedBox(height: 40.h),
+          SizedBox(height: 60.h),
           Text(
-            "Speech Analyzer",
+            "Text Input",
             style: TextStyle(
-              fontSize: 30.sp,
+              fontSize: 50.sp,
               color: Colors.white
             )
           ),
-          SizedBox(height: 30.h),
+          SizedBox(height: 40.h),
           SizedBox(
-            height:200.h,
-            width:500.w,
+            height:600.h,
+            width:1000.w,
             child: TextField(
               style: TextStyle(color: Colors.white),
-              maxLines: 10,
+              maxLines: 20,
               controller: _textController,
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
@@ -62,7 +62,7 @@ class _TextInputPageState extends State<TextInputPage> {
               ),
             ),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 30.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -75,14 +75,14 @@ class _TextInputPageState extends State<TextInputPage> {
                 }, 
                 child: Text('Home')
               ),
-              SizedBox(width: 20.w),
+              SizedBox(width: 30.w),
               ElevatedButton(
                 onPressed: () {
                   _textController.clear();
                 }, 
                 child: Text("Clear")
               ),
-              SizedBox(width: 20.w),
+              SizedBox(width: 30.w),
               ElevatedButton(
                 onPressed: () {
                   context.read<AnalysisController>().analyze(_textController.text);

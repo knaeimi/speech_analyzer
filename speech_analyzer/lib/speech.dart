@@ -121,11 +121,11 @@ class _SpeechState extends State<Speech> {
         body: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 40.h),
+            SizedBox(height: 60.h),
             Text(
-              "Speech Analyzer",
+              "Speech Input",
               style: TextStyle(
-                fontSize: 30.sp,
+                fontSize: 50.sp,
                 color: Colors.white
               )
             ),
@@ -181,8 +181,8 @@ class _SpeechState extends State<Speech> {
             ),
             SizedBox(height: 30.h),
             Container(
-              width: 500.w,
-              height: 200.h,
+              width: 1000.w,
+              height: 600.h,
               padding: EdgeInsetsGeometry.fromLTRB(10.w,10.h,10.w,10.h),
               decoration: BoxDecoration(border: Border.all(color: Colors.white)),
               child: SingleChildScrollView(

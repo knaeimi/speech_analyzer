@@ -21,18 +21,18 @@ class SeeSpeechPage extends StatelessWidget{
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 40.h),
+            SizedBox(height: 60.h),
             Text(
               "See Speech",
               style: TextStyle(
-                fontSize: 30.sp,
+                fontSize: 50.sp,
                 color: Colors.white
               )
             ),
             SizedBox(height: 30.h),
             Container(
-              width: 500.h,
-              height: 200.w,
+              width: 1000.w,
+              height: 600.h,
               padding: EdgeInsetsGeometry.fromLTRB(10.w,10.h,10.w,10.h),
               decoration: BoxDecoration(border: Border.all(color: Colors.white)),
               child: SingleChildScrollView(

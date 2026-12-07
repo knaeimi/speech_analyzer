@@ -61,7 +61,7 @@ class AnalysisPage extends StatelessWidget{
                     ),
                   if (context.read<AnalysisController>().getSortMethod()!=2)
                     Padding(
-                      padding: EdgeInsets.all(8.r),
+                      padding: EdgeInsets.all(10.r),
                       child: ElevatedButton(
                         onPressed: () {
                           context.read<AnalysisController>().sortByLengthBig();
@@ -140,13 +140,13 @@ class AnalysisPage extends StatelessWidget{
                   Text(
                     "Analysis",
                     style: TextStyle(
-                      fontSize: 30.sp,
+                      fontSize: 50.sp,
                       color: Colors.white
                     )
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 20.h),
                   SizedBox(
-                    height: 550.h,
+                    height: 740.h,
                     child: SingleChildScrollView(
                       scrollDirection: Axis.vertical,
                       child: DataTable(

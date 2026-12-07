@@ -13,6 +13,10 @@ class AnalysisPage extends StatelessWidget{
   Widget build(BuildContext context) {
     final state = context.watch<AnalysisController>().state;
     List colors = [Colors.transparent, Colors.green,Colors.blue,Colors.red,Colors.yellow,Colors.purple];
+    bool showReset = context.read<AnalysisController>().getModified();
+    bool showShort = context.read<AnalysisController>().getShortWords();
+    bool showSelect = context.read<AnalysisController>().getSelected();
+    bool showHighlight = context.read<AnalysisController>().getHighlighted();
 
     ScreenUtil.init(
       context,
@@ -32,10 +36,14 @@ class AnalysisPage extends StatelessWidget{
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children:[
                   ElevatedButton(
-                    onPressed: () {
+                    style: ElevatedButton.styleFrom(
+                      disabledBackgroundColor: Colors.grey[100],
+                      disabledForegroundColor: Colors.grey,
+                    ),
+                    onPressed: showReset ? () {
                       context.read<AnalysisController>().resetSelected();
                       context.read<AnalysisController>().sortByCount();
-                    },
+                    } : null,
                     child: Text("Reset List"),
                   ),
                   SizedBox(height: 10.h),
@@ -101,28 +109,67 @@ class AnalysisPage extends StatelessWidget{
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton(
-                    onPressed: () => context.read<AnalysisController>().removeShortWords(), 
+                    style: ElevatedButton.styleFrom(
+                      disabledBackgroundColor: Colors.grey[100],
+                      disabledForegroundColor: Colors.grey,
+                    ),
+                    onPressed: !showShort ? () => context.read<AnalysisController>().removeShortWords() : null, 
                     child: Text("Remove Short Words")
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton(
-                    onPressed: () =>
-                      context.read<AnalysisController>().removeSelected(),
+                    style: ElevatedButton.styleFrom(
+                      disabledBackgroundColor: Colors.grey[100],
+                      disabledForegroundColor: Colors.grey,
+                    ),
+                    onPressed: showSelect ? () =>
+                      context.read<AnalysisController>().removeSelected() : null,
                     child: Text("Remove Selected"),
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton(
-                    onPressed: () {
+                    style: ElevatedButton.styleFrom(
+                      disabledBackgroundColor: Colors.grey[100],
+                      disabledForegroundColor: Colors.grey,
+                    ),
+                    onPressed: showHighlight ? () {
                         context.read<AnalysisController>().highlights();
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (context) => SeeSpeechPage()),
                         );
-                    },
+                    } : null,
                     child: Text("Show Highlighted Text"),
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.lightBlue[100],
+                      foregroundColor: Colors.lightBlue[900]
+                    ),
+                    onPressed: () {
+                      final resetMessage = 'Reset list: Returns any removed words and clears any highlighted words.';
+                      final sortByMessage = 'Sort by: You can choose to sort the list by word frequency, word length, or alphabetically.';
+                      final lengthMessage = 'Length Analysis: Shows your average sentence length and total word count.';
+                      final removeShortMessage = 'Remove Short Words: Removes all words with three or fewer letters from the visible list. Use reset list to return them.';
+                      final removeSelectedMessage = 'Remove Selected: Any words with a check in the second column will be removed from the visible list. Use reset list to return them.';
+                      final highlightMessage = 'Show Highlighted Text: Takes you to a page with your original input, with every word you selected in the first column highlighted in the color you chose.';
+                      showDialog<void>(
+                        context: context,
+                        builder: (context) => AlertDialog(content: Text(
+                          "$resetMessage\n$sortByMessage\n$lengthMessage\n$removeShortMessage\n$removeSelectedMessage\n$highlightMessage",
+                          textAlign: TextAlign.center,
+                        )),
+                      );
+                    },
+                    child: Text("Analysis Exaplanation"),
+                  ),
+                  SizedBox(height: 20.h),
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.lightBlue[100],
+                      foregroundColor: Colors.lightBlue[900]
+                    ),
                     onPressed: () {
                       Navigator.pop(context);
                     },

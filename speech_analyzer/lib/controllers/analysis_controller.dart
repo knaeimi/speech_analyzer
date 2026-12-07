@@ -34,6 +34,32 @@ class AnalysisController extends ChangeNotifier {
     return sortMethod;
   }
 
+  bool getModified(){
+    return reSelected || reShortWords;
+  }
+
+  bool getShortWords(){
+    return reShortWords;
+  }
+
+  bool getSelected(){
+    if (_state.selectedWords.isEmpty) {
+      return false;
+    }
+    else {
+      return true;
+    }
+  }
+
+  bool getHighlighted(){
+    if (_state.highlightedWords.isEmpty) {
+      return false;
+    }
+    else {
+      return true;
+    }
+  }
+
   void sortByCount(){
     sortMethod = 0;
     var sortedEntries = [...state.wordCounts.entries.toList()..sort((e2,e1)=>e1.value.compareTo(e2.value))];

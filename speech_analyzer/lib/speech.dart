@@ -44,22 +44,23 @@ class _SpeechState extends State<Speech> {
     stat = await Permission.microphone.status;
   }
 
-  // TODO: change such that we no longer use the delay. 
+  // TODO: change such that we no longer use the delay.
   // Have something on UI that shows when speechToText starts listening
   void _startListening() async {
     //TODO: Figure out how to disable button presses until callback returns so we don't try to start multiple sessions at once
-    
+
     await _speechToText.listen(
-      onResult: _onSpeechResult, 
-      listenOptions: 
-      SpeechListenOptions(
+      onResult: _onSpeechResult,
+      listenOptions: SpeechListenOptions(
         listenMode: ListenMode.dictation,
         cancelOnError: false,
         partialResults: true,
         autoPunctuation: true,
-        contextualPhrases: List.of(["um","umm","ummm","ummmm","ummmmmm","uh", "like", "huh"]),
-        listenFor: Duration(minutes: 10), // make sure this works as I want it to (will the web automatically time it out)
-        ),
+        contextualPhrases: List.of(["um","umm","ummm","ummmm","ummmmmm","uh","like","huh",]),
+        listenFor: Duration(
+          minutes: 10,
+        ), // make sure this works as I want it to (will the web automatically time it out)
+      ),
     );
     setState(() {
       _speechEnabled = true;
@@ -77,10 +78,11 @@ class _SpeechState extends State<Speech> {
   void _onSpeechResult(SpeechRecognitionResult result) {
     _transcribedWords = result.recognizedWords;
 
-    setState(() { //every time user presses clear we index further into the string and chop off the old words.
+    setState(() {
+      //every time user presses clear we index further into the string and chop off the old words.
 
-      _currentWords = _transcribedWords.substring(_clearOffset).trim();  // if user hasn't pressed clear the offset is 0 so we get the full string
-    
+      _currentWords = _transcribedWords.substring(_clearOffset).trim(); // if user hasn't pressed clear the offset is 0 so we get the full string
+
       if (result.hasConfidenceRating && result.confidence > 0) {
         _pluginConfidenceScore = result.confidence;
       }
@@ -103,13 +105,11 @@ class _SpeechState extends State<Speech> {
     super.dispose();
     _speechToText.cancel();
   }
-  
 
   // Change, edit, refactor if necessary
   // Speech Input page UI
   @override
   Widget build(BuildContext context) {
-
     ScreenUtil.init(
       context,
       designSize: const Size(1512, 982),
@@ -118,87 +118,86 @@ class _SpeechState extends State<Speech> {
 
     return Center(
       child: Scaffold(
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            SizedBox(height: 60.h),
-            Text(
-              "Speech Input",
-              style: TextStyle(
-                fontSize: 50.sp,
-                color: Colors.white
-              )
-            ),
-            SizedBox(height: 30.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage()) 
-                  );
-                }, 
-                child: Text('Home')
+        body: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(height: 60.h),
+              Text(
+                "Speech Input",
+                style: TextStyle(fontSize: 50.sp, color: Colors.white),
               ),
-              SizedBox(width: 20.w),
-                ElevatedButton(
-                  onPressed: () {
-                    setState((){ // if we don't use setState here it doesn't clear until you start speaking again
-                    _currentWords = ''; //textbox is empty now until you start speaking again
-                    _clearOffset = _transcribedWords.toString().length; //listener remembers every word, so just record current string length as an 'offset' and then go that many characters in for substring
-                    });
-                  }, 
-                  child: Text("Clear")
-                  
-                ),
-                SizedBox(width: 20.w),
-                ElevatedButton(
-                  onPressed: () {
-                    _currentWords = _currentWords.toLowerCase();
-                    context.read<AnalysisController>().analyze(_currentWords);
-                    print(_pluginConfidenceScore);
-                    _speechToText.stop();
+              SizedBox(height: 30.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage()),
+                      );
+                    },
+                    child: Text('Home'),
+                  ),
+                  SizedBox(width: 20.w),
+                  ElevatedButton(
+                    onPressed: () {
+                      setState(() {
+                        // if we don't use setState here it doesn't clear until you start speaking again
+                        _currentWords = ''; //textbox is empty now until you start speaking again
+                        _clearOffset = _transcribedWords.toString().length; //listener remembers every word, so just record current string length as an 'offset' and then go that many characters in for substring
+                      });
+                    },
+                    child: Text("Clear"),
+                  ),
+                  SizedBox(width: 20.w),
+                  ElevatedButton(
+                    onPressed: () {
+                      _currentWords = _currentWords.toLowerCase();
+                      context.read<AnalysisController>().analyze(_currentWords);
+                      print(_pluginConfidenceScore);
+                      _speechToText.stop();
 
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => AnalysisPage())
-                      );                     
-                  },
-                  child: Text("Submit"),
-                ),
-                SizedBox(width:20.w),
-              ],
-            ),
-            SizedBox(height:30.h),
-            FloatingActionButton(
-              onPressed: //TODO: Add guards inside _startListening and __stopListening
-              _speechToText.isNotListening ? _startListening : _stopListening,
-              tooltip: 'Listen',
-              child: Icon(_speechToText.isNotListening ? Icons.mic_off : Icons.mic),
-            
-            ),
-            SizedBox(height: 30.h),
-            Container(
-              width: 1000.w,
-              height: 600.h,
-              padding: EdgeInsetsGeometry.fromLTRB(10.w,10.h,10.w,10.h),
-              decoration: BoxDecoration(border: Border.all(color: Colors.white)),
-              child: SingleChildScrollView(
-                child: Text(
-                  _currentWords,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: Colors.white),
-                  softWrap: true,
-                  maxLines: 20,
-                )
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => AnalysisPage()),
+                      );
+                    },
+                    child: Text("Submit"),
+                  ),
+                  SizedBox(width: 20.w),
+                ],
               ),
-            )
-          ],
-        ), 
-      )
+              SizedBox(height: 30.h),
+              FloatingActionButton(
+                onPressed: //TODO: Add guards inside _startListening and __stopListening
+                _speechToText.isNotListening ? _startListening: _stopListening,
+                tooltip: 'Listen',
+                child: Icon(_speechToText.isNotListening ? Icons.mic_off : Icons.mic),
+              ),
+              SizedBox(height: 30.h),
+              Container(
+                width: 1000.w,
+                height: 600.h,
+                padding: EdgeInsetsGeometry.fromLTRB(10.w, 10.h, 10.w, 10.h),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white),
+                ),
+                child: SingleChildScrollView(
+                  child: Text(
+                    _currentWords,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: Colors.white),
+                    softWrap: true,
+                    maxLines: 20,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
-    
   }
 }

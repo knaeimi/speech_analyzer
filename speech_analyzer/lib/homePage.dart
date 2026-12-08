@@ -18,6 +18,7 @@ class HomePage extends StatelessWidget{
       body: Padding(
         padding: EdgeInsets.all(20.r),
         child: Center (
+          child:SingleChildScrollView( //from stackoverflow -- fixes the pixel overflow by making the page scrollable when stuff is cut off
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -80,6 +81,6 @@ class HomePage extends StatelessWidget{
           ),
         )
       )
-    );
+    ));
   }
 }

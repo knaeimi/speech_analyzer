@@ -31,116 +31,117 @@ class AnalysisPage extends StatelessWidget{
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children:[
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      disabledBackgroundColor: Colors.grey[100],
-                      disabledForegroundColor: Colors.grey,
-                    ),
-                    onPressed: showReset ? () {
-                      context.read<AnalysisController>().resetSelected();
-                      context.read<AnalysisController>().sortByCount();
-                    } : null,
-                    child: Text("Reset List"),
-                  ),
-                  SizedBox(height: 10.h),
-                  if (context.read<AnalysisController>().getSortMethod()!=0) 
-                    Padding(
-                      padding: EdgeInsets.all(10.r),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<AnalysisController>().sortByCount();
-                        },
-                        child: Text('Sort By Word Count'),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children:[
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
                       ),
+                      onPressed: showReset ? () {
+                        context.read<AnalysisController>().resetSelected();
+                        context.read<AnalysisController>().sortByCount();
+                      } : null,
+                      child: Text("Reset List"),
                     ),
-                  if (context.read<AnalysisController>().getSortMethod()!=1) 
-                    Padding(
-                      padding: EdgeInsets.all(10.r),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<AnalysisController>().alphabatize();
-                        },
-                        child: Text("Alphabatize List"),
+                    SizedBox(height: 10.h),
+                    if (context.read<AnalysisController>().getSortMethod()!=0) 
+                      Padding(
+                        padding: EdgeInsets.all(10.r),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<AnalysisController>().sortByCount();
+                          },
+                          child: Text('Sort By Word Count'),
+                        ),
                       ),
-                    ),
-                  if (context.read<AnalysisController>().getSortMethod()!=2)
-                    Padding(
-                      padding: EdgeInsets.all(10.r),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<AnalysisController>().sortByLengthBig();
-                        },
-                        child: Text("Sort by Word Length (big to small)"),
+                    if (context.read<AnalysisController>().getSortMethod()!=1) 
+                      Padding(
+                        padding: EdgeInsets.all(10.r),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<AnalysisController>().alphabatize();
+                          },
+                          child: Text("Alphabatize List"),
+                        ),
                       ),
-                    ),
-                  if (context.read<AnalysisController>().getSortMethod()!=3)
-                    Padding(
-                      padding: EdgeInsets.all(10.r),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<AnalysisController>().sortByLengthSnall();
-                        },
-                        child: Text("Sort by Word Length (small to big)"),
+                    if (context.read<AnalysisController>().getSortMethod()!=2)
+                      Padding(
+                        padding: EdgeInsets.all(10.r),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<AnalysisController>().sortByLengthBig();
+                          },
+                          child: Text("Sort by Word Length (big to small)"),
+                        ),
                       ),
-                    ),
-                  SizedBox(height: 10.h),
-                  ElevatedButton(
-                    onPressed: () {
-                      final average = context
-                        .read<AnalysisController>()
-                        .averageSentenceLength();
-                      final message = average == 0
-                        ? 'You need to include a period to return a sentence length.'
-                        : 'Your average sentence length is ${average.toStringAsFixed(2)} words per sentence.';
-                      final wordCount = context
-                        .read<AnalysisController>()
-                        .totalWordCount();
-                      final wordMessage = 'Your total word count is ${wordCount.toStringAsFixed(0)} words.';
-                      showDialog<void>(
-                        context: context,
-                        builder: (context) => AlertDialog(content: Text('$message\n$wordMessage')),
-                      );
-                    },
-                    child: Text("Length Analysis"),
-                  ),
-                  SizedBox(height: 20.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      disabledBackgroundColor: Colors.grey[100],
-                      disabledForegroundColor: Colors.grey,
-                    ),
-                    onPressed: !showShort ? () => context.read<AnalysisController>().removeShortWords() : null, 
-                    child: Text("Remove Short Words")
-                  ),
-                  SizedBox(height: 20.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      disabledBackgroundColor: Colors.grey[100],
-                      disabledForegroundColor: Colors.grey,
-                    ),
-                    onPressed: showSelect ? () =>
-                      context.read<AnalysisController>().removeSelected() : null,
-                    child: Text("Remove Selected"),
-                  ),
-                  SizedBox(height: 20.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      disabledBackgroundColor: Colors.grey[100],
-                      disabledForegroundColor: Colors.grey,
-                    ),
-                    onPressed: showHighlight ? () {
-                        context.read<AnalysisController>().highlights();
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => SeeSpeechPage()),
+                    if (context.read<AnalysisController>().getSortMethod()!=3)
+                      Padding(
+                        padding: EdgeInsets.all(10.r),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<AnalysisController>().sortByLengthSnall();
+                          },
+                          child: Text("Sort by Word Length (small to big)"),
+                        ),
+                      ),
+                    SizedBox(height: 10.h),
+                    ElevatedButton(
+                      onPressed: () {
+                        final average = context
+                          .read<AnalysisController>()
+                          .averageSentenceLength();
+                        final message = average == 0
+                          ? 'You need to include a period to return a sentence length.'
+                          : 'Your average sentence length is ${average.toStringAsFixed(2)} words per sentence.';
+                        final wordCount = context
+                          .read<AnalysisController>()
+                          .totalWordCount();
+                        final wordMessage = 'Your total word count is ${wordCount.toStringAsFixed(0)} words.';
+                        showDialog<void>(
+                          context: context,
+                          builder: (context) => AlertDialog(content: Text('$message\n$wordMessage')),
                         );
-                    } : null,
-                    child: Text("Show Highlighted Text"),
-                  ),
+                      },
+                      child: Text("Length Analysis"),
+                    ),
+                    SizedBox(height: 20.h),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
+                      ),
+                      onPressed: !showShort ? () => context.read<AnalysisController>().removeShortWords() : null, 
+                      child: Text("Remove Short Words")
+                    ),
+                    SizedBox(height: 20.h),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
+                      ),
+                      onPressed: showSelect ? () =>
+                        context.read<AnalysisController>().removeSelected() : null,
+                      child: Text("Remove Selected"),
+                    ),
+                    SizedBox(height: 20.h),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
+                      ),
+                      onPressed: showHighlight ? () {
+                          context.read<AnalysisController>().highlights();
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => SeeSpeechPage()),
+                          );
+                      } : null,
+                      child: Text("Show Highlighted Text"),
+                    ),
                   SizedBox(height: 20.h),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -176,11 +177,12 @@ class AnalysisPage extends StatelessWidget{
                     child: Text("Back"),
                   ),
                 ]
-              ),
+              )),
             ),
             Align(
               alignment: Alignment.center,
-              child: Column(
+              child: SingleChildScrollView(
+                child:Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -261,7 +263,7 @@ class AnalysisPage extends StatelessWidget{
                     ),
                   ),
                 ],
-              ),
+              )),
             ),
           ]
         ),

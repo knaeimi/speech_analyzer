@@ -69,10 +69,14 @@ class _TextInputPageState extends State<TextInputPage> {
                         MaterialPageRoute(builder: (context) => HomePage()),
                       );
                     },
-                    child: Text('Home'),
+                    child: Icon(Icons.home),
                   ),
                   SizedBox(width: 30.w),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
+                      ),
                     onPressed: () {
                       _textController.clear();
                     },
@@ -80,6 +84,10 @@ class _TextInputPageState extends State<TextInputPage> {
                   ),
                   SizedBox(width: 30.w),
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                        disabledBackgroundColor: Colors.grey[100],
+                        disabledForegroundColor: Colors.grey,
+                      ),
                     onPressed: () {
                       context.read<AnalysisController>().analyze(
                         _textController.text,

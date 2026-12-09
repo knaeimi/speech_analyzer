@@ -138,7 +138,7 @@ class _SpeechState extends State<Speech> {
                         MaterialPageRoute(builder: (context) => HomePage()),
                       );
                     },
-                    child: Text('Home'),
+                    child: Icon(Icons.home),
                   ),
                   SizedBox(width: 20.w),
                   ElevatedButton(

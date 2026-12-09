@@ -9,7 +9,8 @@ class TextAnalayzer {
   AnalysisState analyze(String text){
     final words = text
       .toLowerCase()
-      .replaceAll(RegExp(r"[,.;@#?!&$'-/()]"), '')
+      .replaceAll(RegExp(r"[,.;@#?!&$'_/()]"), '')
+      .replaceAll(' - ', ' ')
       .replaceAll("\n", " ")
       .replaceAll("\t"," ")
       .replaceAll("  ", " ")

@@ -172,6 +172,8 @@ class AnalysisPage extends StatelessWidget{
                       foregroundColor: Colors.lightBlue[900]
                     ),
                     onPressed: () {
+                      context.read<AnalysisController>().resetSelected();
+                      context.read<AnalysisController>().sortByCount();
                       Navigator.pop(context);
                     },
                     child: Text("Back"),
@@ -264,6 +266,43 @@ class AnalysisPage extends StatelessWidget{
                   ),
                 ],
               )),
+            ),
+            Align(
+              alignment: Alignment.bottomRight,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  FloatingActionButton(
+                    onPressed: () {
+                      context.read<AnalysisController>().resetSelected();
+                      context.read<AnalysisController>().sortByCount();
+                      Navigator.pop(context);
+                    },
+                    tooltip: 'Back',
+                    child: Text('Back'),
+                  ),
+                  SizedBox(height: 20.h),
+                  FloatingActionButton(
+                    onPressed: () {
+                      final resetMessage = 'Reset list: Returns any removed words and clears any highlighted words.';
+                            final sortByMessage = 'Sort by: You can choose to sort the list by word frequency, word length, or alphabetically.';
+                            final lengthMessage = 'Length Analysis: Shows your average sentence length and total word count.';
+                            final removeShortMessage = 'Remove Short Words: Removes all words with three or fewer letters from the visible list. Use reset list to return them.';
+                            final removeSelectedMessage = 'Remove Selected: Any words with a check in the second column will be removed from the visible list. Use reset list to return them.';
+                            final highlightMessage = 'Show Highlighted Text: Takes you to a page with your original input, with every word you selected in the first column highlighted in the color you chose.';
+                            showDialog<void>(
+                              context: context,
+                              builder: (context) => AlertDialog(content: Text(
+                                "$resetMessage\n$sortByMessage\n$lengthMessage\n$removeShortMessage\n$removeSelectedMessage\n$highlightMessage",
+                                textAlign: TextAlign.center,
+                              )),
+                            );
+                      },
+                    tooltip: 'Analysis Explanation',
+                    child: Icon(Icons.question_mark_rounded),
+                  ),
+                ],
+              ),
             ),
           ]
         ),

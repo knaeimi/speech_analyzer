@@ -142,42 +142,6 @@ class AnalysisPage extends StatelessWidget{
                       } : null,
                       child: Text("Show Highlighted Text"),
                     ),
-                  SizedBox(height: 20.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.lightBlue[100],
-                      foregroundColor: Colors.lightBlue[900]
-                    ),
-                    onPressed: () {
-                      final resetMessage = 'Reset list: Returns any removed words and clears any highlighted words.';
-                      final sortByMessage = 'Sort by: You can choose to sort the list by word frequency, word length, or alphabetically.';
-                      final lengthMessage = 'Length Analysis: Shows your average sentence length and total word count.';
-                      final removeShortMessage = 'Remove Short Words: Removes all words with three or fewer letters from the visible list. Use reset list to return them.';
-                      final removeSelectedMessage = 'Remove Selected: Any words with a check in the second column will be removed from the visible list. Use reset list to return them.';
-                      final highlightMessage = 'Show Highlighted Text: Takes you to a page with your original input, with every word you selected in the first column highlighted in the color you chose.';
-                      showDialog<void>(
-                        context: context,
-                        builder: (context) => AlertDialog(content: Text(
-                          "$resetMessage\n$sortByMessage\n$lengthMessage\n$removeShortMessage\n$removeSelectedMessage\n$highlightMessage",
-                          textAlign: TextAlign.center,
-                        )),
-                      );
-                    },
-                    child: Text("Analysis Exaplanation"),
-                  ),
-                  SizedBox(height: 20.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.lightBlue[100],
-                      foregroundColor: Colors.lightBlue[900]
-                    ),
-                    onPressed: () {
-                      context.read<AnalysisController>().resetSelected();
-                      context.read<AnalysisController>().sortByCount();
-                      Navigator.pop(context);
-                    },
-                    child: Text("Back"),
-                  ),
                 ]
               )),
             ),

@@ -21,12 +21,10 @@ class Speech extends StatefulWidget {
 class _SpeechState extends State<Speech> {
   bool isAvailable = false;
   var micPermission;
-  var stat;
   SpeechToText _speechToText = SpeechToText();
   bool _speechEnabled = false;
   String _currentWords = '';
   String _transcribedWords = '';
-  double _pluginConfidenceScore = 1.0;
   int _clearOffset = 0;
 
   @override
@@ -37,11 +35,11 @@ class _SpeechState extends State<Speech> {
 
   void _initSpeech() async {
     _speechEnabled = await _speechToText.initialize();
-    setState(() {});
 
-    // maybe remove?
+    // TODO: Make sure we can remove this and everything is fine (play with the different permission choices)
+    // setState(() {});
+
     micPermission = await Permission.microphone.request();
-    stat = await Permission.microphone.status;
   }
 
   void _startListening() async {
@@ -53,7 +51,6 @@ class _SpeechState extends State<Speech> {
         cancelOnError: false,
         partialResults: true,
         autoPunctuation: true,
-        contextualPhrases: List.of(["um","umm","ummm","ummmm","ummmmmm","uh","like","huh",]),
         listenFor: Duration(
           minutes: 10,
         ), // make sure this works as I want it to (will the web automatically time it out)
@@ -64,7 +61,6 @@ class _SpeechState extends State<Speech> {
     });
   }
 
-  // TODO: speechToText does not stop listening when you click stop
   Future _stopListening() async {
     setState(() {
       _speechEnabled = false;
@@ -80,25 +76,12 @@ class _SpeechState extends State<Speech> {
 
       _currentWords = _transcribedWords.substring(_clearOffset).trim(); // if user hasn't pressed clear the offset is 0 so we get the full string
 
-      if (result.hasConfidenceRating && result.confidence > 0) {
-        _pluginConfidenceScore = result.confidence;
-      }
+      
     });
-  }
-
-  void _statusListener(String status) async {
-    if (status == "done" && _speechEnabled) {
-      setState(() {
-        _currentWords = "";
-        _speechEnabled = false;
-      });
-    }
-    _startListening();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
     _speechToText.cancel();
   }
@@ -158,7 +141,6 @@ class _SpeechState extends State<Speech> {
                     onPressed: _currentWords.isNotEmpty ? () { 
                       _currentWords = _currentWords.toLowerCase();
                       context.read<AnalysisController>().analyze(_currentWords);
-                      print(_pluginConfidenceScore);
                       _speechToText.stop();
 
                       Navigator.push(

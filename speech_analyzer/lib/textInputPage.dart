@@ -17,6 +17,7 @@ class TextInputPage extends StatefulWidget {
 
 class _TextInputPageState extends State<TextInputPage> {
   final _textController = TextEditingController();
+  bool  showSubmit = false; 
 
   @override
   void dispose() {
@@ -47,7 +48,7 @@ class _TextInputPageState extends State<TextInputPage> {
               SizedBox(
                 height: 600.h,
                 width: 1000.w,
-                child: TextField(
+                child: TextField( 
                   style: TextStyle(color: Colors.white),
                   maxLines: 20,
                   controller: _textController,
@@ -56,6 +57,10 @@ class _TextInputPageState extends State<TextInputPage> {
                     hintText: 'Input your text here...',
                     hintStyle: TextStyle(color: Colors.white),
                   ),
+                  onChanged: (value) => {
+                    setState(() {
+                      showSubmit = value.isNotEmpty;
+                    })},
                 ),
               ),
               SizedBox(height: 30.h),
@@ -88,7 +93,7 @@ class _TextInputPageState extends State<TextInputPage> {
                         disabledBackgroundColor: Colors.grey[100],
                         disabledForegroundColor: Colors.grey,
                       ),
-                    onPressed: () {
+                    onPressed:   showSubmit ? (){
                       context.read<AnalysisController>().analyze(
                         _textController.text,
                       );
@@ -97,7 +102,7 @@ class _TextInputPageState extends State<TextInputPage> {
                         context,
                         MaterialPageRoute(builder: (context) => AnalysisPage()),
                       );
-                    },
+                    } : null,
                     child: Text("Submit"),
                   ),
                 ],

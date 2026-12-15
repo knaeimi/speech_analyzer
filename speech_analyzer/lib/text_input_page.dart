@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'analysisPage.dart';
-import 'homePage.dart';
+import 'analysis_page.dart';
+import 'home_page.dart';
 import 'controllers/analysis_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

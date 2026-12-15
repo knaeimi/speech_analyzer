@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'speechInputPage.dart';
-import 'textInputPage.dart';
+import 'speech_input_page.dart';
+import 'text_input_page.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomePage extends StatelessWidget{

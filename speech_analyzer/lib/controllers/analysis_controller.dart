@@ -16,7 +16,7 @@ class AnalysisController extends ChangeNotifier {
   bool reSelected = false;
   bool reShortWords = false;
   int sortMethod = 0;
-  List sortMethods = [
+  List<String> sortMethods = [
     'Word count', 
     'Alphabatize', 
     'Word Length (big to small)', 
@@ -32,6 +32,10 @@ class AnalysisController extends ChangeNotifier {
 
   int getSortMethod(){
     return sortMethod;
+  }
+
+  List<String> getSortMethods(){
+    return sortMethods;
   }
 
   bool getModified(){

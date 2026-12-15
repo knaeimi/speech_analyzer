@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'controllers/analysis_controller.dart';
-import 'seeSpeechPage.dart';
+import 'see_speech_page.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /**
@@ -47,48 +47,7 @@ class AnalysisPage extends StatelessWidget{
                       } : null,
                       child: Text("Reset List"),
                     ),
-                    SizedBox(height: 10.h),
-                    if (context.read<AnalysisController>().getSortMethod()!=0) 
-                      Padding(
-                        padding: EdgeInsets.all(10.r),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.read<AnalysisController>().sortByCount();
-                          },
-                          child: Text('Sort By Word Count'),
-                        ),
-                      ),
-                    if (context.read<AnalysisController>().getSortMethod()!=1) 
-                      Padding(
-                        padding: EdgeInsets.all(10.r),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.read<AnalysisController>().alphabatize();
-                          },
-                          child: Text("Alphabatize List"),
-                        ),
-                      ),
-                    if (context.read<AnalysisController>().getSortMethod()!=2)
-                      Padding(
-                        padding: EdgeInsets.all(10.r),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.read<AnalysisController>().sortByLengthBig();
-                          },
-                          child: Text("Sort by Word Length (big to small)"),
-                        ),
-                      ),
-                    if (context.read<AnalysisController>().getSortMethod()!=3)
-                      Padding(
-                        padding: EdgeInsets.all(10.r),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.read<AnalysisController>().sortByLengthSnall();
-                          },
-                          child: Text("Sort by Word Length (small to big)"),
-                        ),
-                      ),
-                    SizedBox(height: 10.h),
+                    SizedBox(height: 20.h),
                     ElevatedButton(
                       onPressed: () {
                         final average = context
@@ -158,6 +117,26 @@ class AnalysisPage extends StatelessWidget{
                       fontSize: 50.sp,
                       color: Colors.white
                     )
+                  ),
+                  SizedBox(height: 10.h),
+                  DropdownButton<String>(
+                    value: context.read<AnalysisController>().getSortMethods()[context.read<AnalysisController>().getSortMethod()],
+                    icon: const Icon(Icons.arrow_downward),
+                    elevation: 16,
+                    style: const TextStyle(color: Colors.white),
+                    underline: Container(height: 2, color: Colors.white),
+                    dropdownColor:  Color.fromARGB(0, 195, 157, 246),
+                    focusColor: Color.fromARGB(0, 195, 157, 246),
+                    onChanged: (String? value) {
+                      // This is called when the user selects an item.
+                      if (value == 'Word count') {context.read<AnalysisController>().sortByCount();}
+                      if (value == 'Alphabatize') {context.read<AnalysisController>().alphabatize();}
+                      if (value == 'Word Length (big to small)') {context.read<AnalysisController>().sortByLengthBig();}
+                      if (value == 'Word Length (small to big)') {context.read<AnalysisController>().sortByLengthSnall();}
+                    },
+                    items: context.read<AnalysisController>().getSortMethods().map<DropdownMenuItem<String>>((String value) {
+                      return DropdownMenuItem<String>(value: value, child: Text(value));
+                    }).toList(),
                   ),
                   SizedBox(height: 20.h),
                   SizedBox(

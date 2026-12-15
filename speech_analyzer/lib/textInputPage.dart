@@ -5,9 +5,8 @@ import 'homePage.dart';
 import 'controllers/analysis_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/**
- * Text Input page class
- */
+//Handles text UI and button interactions
+
 class TextInputPage extends StatefulWidget {
   const TextInputPage({super.key});
 

@@ -35,15 +35,10 @@ class _SpeechState extends State<Speech> {
 
   void _initSpeech() async {
     _speechEnabled = await _speechToText.initialize();
-
-    // TODO: Make sure we can remove this and everything is fine (play with the different permission choices)
-    // setState(() {});
-
     micPermission = await Permission.microphone.request();
   }
 
   void _startListening() async {
-
     await _speechToText.listen(
       onResult: _onSpeechResult,
       listenOptions: SpeechListenOptions(
@@ -53,7 +48,7 @@ class _SpeechState extends State<Speech> {
         autoPunctuation: true,
         listenFor: Duration(
           minutes: 10,
-        ), // make sure this works as I want it to (will the web automatically time it out)
+        ), 
       ),
     );
     setState(() {
@@ -73,10 +68,7 @@ class _SpeechState extends State<Speech> {
 
     setState(() {
       //every time user presses clear we index further into the string and chop off the old words.
-
       _currentWords = _transcribedWords.substring(_clearOffset).trim(); // if user hasn't pressed clear the offset is 0 so we get the full string
-
-      
     });
   }
 
@@ -86,7 +78,6 @@ class _SpeechState extends State<Speech> {
     _speechToText.cancel();
   }
 
-  // Change, edit, refactor if necessary
   // Speech Input page UI
   @override
   Widget build(BuildContext context) {
@@ -155,7 +146,7 @@ class _SpeechState extends State<Speech> {
               ),
               SizedBox(height: 30.h),
               FloatingActionButton(
-                onPressed: //TODO: Add guards inside _startListening and __stopListening
+                onPressed: 
                 _speechToText.isNotListening ? _startListening: _stopListening,
                 tooltip: 'Listen',
                 child: Icon(_speechToText.isNotListening ? Icons.mic_off : Icons.mic),

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'controllers/analysis_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+//Creates page with the submitted (optionally highlighted) input
+
 class SeeSpeechPage extends StatelessWidget {
   const SeeSpeechPage({super.key});
 
@@ -40,15 +42,6 @@ class SeeSpeechPage extends StatelessWidget {
                     style: TextStyle(color: Colors.white),
                     TextSpan(children: state.showcaseText),
                   ),
-                  /**
-                 * Text(
-                  state.sourceText,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: Colors.white),
-                  softWrap: true,
-                  maxLines: 20,
-                ) 
-                */
                 ),
               ),
               SizedBox(height: 20.h),

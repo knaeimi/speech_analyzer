@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:speech_analyzer/homePage.dart';
-
 import 'controllers/analysis_controller.dart';
 
+//Build method used in main
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

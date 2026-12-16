@@ -215,6 +215,7 @@ class AnalysisPage extends StatelessWidget{
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   FloatingActionButton(
+                    heroTag: 'home',
                     onPressed: () {
                       context.read<AnalysisController>().resetSelected();
                       context.read<AnalysisController>().sortByCount();
@@ -225,6 +226,7 @@ class AnalysisPage extends StatelessWidget{
                   ),
                   SizedBox(height: 20.h),
                   FloatingActionButton(
+                    heroTag: 'Analysis',
                     onPressed: () {
                       final resetMessage = 'Reset list: Returns any removed words and clears any highlighted words.';
                             final sortByMessage = 'Sort by: You can choose to sort the list by word frequency, word length, or alphabetically.';

@@ -1,7 +1,8 @@
+/// An immutable snapshot of the analysis data displayed by the app
+
 import 'word_frequency.dart';
 import 'package:flutter/material.dart';
 
-/// An immutable snapshot of the analysis data displayed by the app
 class AnalysisState {
   AnalysisState({
     this.sourceText = '',

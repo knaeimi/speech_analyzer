@@ -1,3 +1,5 @@
+/// This file handles the UI of the home page
+
 import 'package:flutter/material.dart';
 import 'speech_input_page.dart';
 import 'text_input_page.dart';

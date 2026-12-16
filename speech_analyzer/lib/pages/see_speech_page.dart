@@ -1,9 +1,9 @@
+/// This file creates a page with the submitted input, highlights text if user chose text to be highlighted in the analysis page
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-//Creates page with the submitted (optionally highlighted) input
 
 class SeeSpeechPage extends StatelessWidget {
   const SeeSpeechPage({super.key});

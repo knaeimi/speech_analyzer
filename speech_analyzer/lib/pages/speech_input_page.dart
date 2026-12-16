@@ -1,3 +1,5 @@
+/// This file initializes the speech library as well as handles the UI for the speech input page
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
@@ -5,11 +7,10 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'analysis_page.dart';
 import 'home_page.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// Class Created for the initialization of speech library
 class Speech extends StatefulWidget {
   const Speech({super.key});
 
@@ -17,7 +18,7 @@ class Speech extends StatefulWidget {
   State<Speech> createState() => _SpeechState();
 }
 
-// Class where speech library is initialized
+/// Class where speech library is initialized
 class _SpeechState extends State<Speech> {
   bool isAvailable = false;
   var micPermission;
@@ -78,7 +79,7 @@ class _SpeechState extends State<Speech> {
     _speechToText.cancel();
   }
 
-  // Speech Input page UI
+  /// Speech Input page UI
   @override
   Widget build(BuildContext context) {
     ScreenUtil.init(

@@ -1,12 +1,11 @@
+/// This file handles the UI of the analysis page
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'see_speech_page.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/**
- * Analysis page class
- */
 class AnalysisPage extends StatelessWidget{
   const AnalysisPage({super.key});
   @override

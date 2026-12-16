@@ -1,11 +1,12 @@
+/// This file handles the text input page UI and button interactions
+
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'analysis_page.dart';
 import 'home_page.dart';
-import 'controllers/analysis_controller.dart';
+import '../controllers/analysis_controller.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-//Handles text UI and button interactions
 
 class TextInputPage extends StatefulWidget {
   const TextInputPage({super.key});

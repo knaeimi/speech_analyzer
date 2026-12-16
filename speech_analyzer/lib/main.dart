@@ -1,6 +1,8 @@
+/// This file holds MyApp which sets up the application and theme and the main function which runs the app
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:speech_analyzer/home_page.dart';
+import 'package:speech_analyzer/pages/home_page.dart';
 import 'controllers/analysis_controller.dart';
 
 void main() {

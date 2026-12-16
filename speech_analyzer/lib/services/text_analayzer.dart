@@ -57,6 +57,9 @@ class TextAnalayzer {
   }
 
   double totalWordCount(String text){
+    if (text == ''){
+      return 0;
+    }
     final words = text
       .replaceAll(RegExp(r"[,.;@#?!&$'-/()]"), '')
       .replaceAll("\n", " ")
@@ -64,6 +67,6 @@ class TextAnalayzer {
       .replaceAll("  ", " ")
       .split(' ');
     
-    return (words.length -1);
+    return (words.length-0);
   }
 }

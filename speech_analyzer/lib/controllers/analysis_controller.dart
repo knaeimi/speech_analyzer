@@ -1,10 +1,11 @@
+/// Responsible for publishing analysis data without constructing or owning UI objects
+
 import 'package:flutter/foundation.dart';
 import 'package:speech_analyzer/models/word_frequency.dart';
 import '../models/analysis_state.dart';
 import '../services/text_analayzer.dart';
 import 'package:flutter/material.dart';
 
-/// Responsible for publishing analysis data without constructing or owning UI objects
 class AnalysisController extends ChangeNotifier {
   AnalysisController({TextAnalayzer analyzer = const TextAnalayzer()}) : _analayzer = analyzer;
 

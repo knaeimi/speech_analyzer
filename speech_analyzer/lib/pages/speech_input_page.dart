@@ -11,15 +11,15 @@ import '../controllers/analysis_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class Speech extends StatefulWidget {
-  const Speech({super.key});
+class SpeechInputPage extends StatefulWidget {
+  const SpeechInputPage({super.key});
 
   @override
-  State<Speech> createState() => _SpeechState();
+  State<SpeechInputPage> createState() => _SpeechInputPageState();
 }
 
 /// Class where speech library is initialized
-class _SpeechState extends State<Speech> {
+class _SpeechInputPageState extends State<SpeechInputPage> {
   bool isAvailable = false;
   var micPermission;
   SpeechToText _speechToText = SpeechToText();

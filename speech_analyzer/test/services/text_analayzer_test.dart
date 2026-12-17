@@ -2,8 +2,6 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:speech_analyzer/services/text_analayzer.dart';
-import 'package:speech_analyzer/models/analysis_state.dart';
-import 'package:speech_analyzer/models/word_frequency.dart';
 
 void main() {
   late TextAnalayzer analysis;
